@@ -9,10 +9,20 @@
   "license": "CC BY-SA 3.0",
   "url": "https://commons.wikimedia.org/wiki/File:Siam_lilacpoint.jpg"
  },
+ "alive/Corn.jpg": {
+  "author": "Willis Lam",
+  "license": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Yellow_Corn_on_the_Cob_(35115370841).jpg"
+ },
  "alive/Crow.jpg": {
   "author": "Alexis Lours",
   "license": "CC BY 4.0",
   "url": "https://commons.wikimedia.org/wiki/File:Carrion_crow_2022_04_05_05_02.jpg"
+ },
+ "alive/Crowd.jpg": {
+  "author": "unknown author",
+  "license": "CC BY 2.5",
+  "url": "https://commons.wikimedia.org/wiki/File:Crowd_in_street.jpg"
  },
  "alive/Duck.jpg": {
   "author": "This picture was realized by Richard Bartz by using a Canon EF 70-300mm f/4-5.6 IS USM…",
@@ -28,6 +38,11 @@
   "author": "Rob Hille",
   "license": "CC BY-SA 3.0",
   "url": "https://commons.wikimedia.org/wiki/File:Eisenia_foetida_R.H._(8).JPG"
+ },
+ "alive/Fly agaric.jpg": {
+  "author": "Kieran Roy Powell",
+  "license": "CC BY 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Amanita_muscaria_Aberystwyth_2023.jpg"
  },
  "alive/Honeybee.jpg": {
   "author": "Andreas Trepte",
@@ -55,9 +70,9 @@
   "url": "https://commons.wikimedia.org/wiki/File:Nur01521_-_Flickr_-_NOAA_Photo_Library.jpg"
  },
  "alive/Mushroom.jpg": {
-  "author": "Kieran Roy Powell",
-  "license": "CC BY 4.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Amanita_muscaria_Aberystwyth_2023.jpg"
+  "author": "Achim Lammerts (Syntaxys)",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:2025-10-11_D500-0940_Achim-Lammerts_Boletus-edulis-mit-Laccaria-amethystina.jpg"
  },
  "alive/Newborn baby.jpg": {
   "author": "Vyacheslav Argenberg",
@@ -79,6 +94,11 @@
   "license": "Public domain",
   "url": "https://commons.wikimedia.org/wiki/File:Sponges_in_Caribbean_Sea,_Cayman_Islands.jpg"
  },
+ "alive/Sleeping person.jpg": {
+  "author": "Domenico Fetti",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Domenico_Fetti_-_Sleeping_Girl_-_WGA7863.jpg"
+ },
  "alive/Slime mold.jpg": {
   "author": "frankenstoen",
   "license": "CC BY 2.5",
@@ -98,6 +118,11 @@
   "author": "Noah Elhardt",
   "license": "CC BY-SA 2.5",
   "url": "https://commons.wikimedia.org/wiki/File:Venus_Flytrap_showing_trigger_hairs.jpg"
+ },
+ "machines/Book.jpg": {
+  "author": "NYC Wanderer (Kevin Eng)",
+  "license": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Gutenberg_Bible,_Lenox_Copy,_New_York_Public_Library,_2009._Pic_01.jpg"
  },
  "machines/Calculator.jpg": {
   "author": "LoMit",
@@ -158,6 +183,11 @@
   "author": "RandomPerson238",
   "license": "CC BY-SA 4.0",
   "url": "https://commons.wikimedia.org/wiki/File:Yellow_Rubber_Duck.jpg"
+ },
+ "machines/Siri.jpg": {
+  "author": "Apple Inc.",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Logo_Apple_Siri_iOS_2024.svg"
  },
  "machines/Smart speaker.jpg": {
   "author": "NDB Photos",
