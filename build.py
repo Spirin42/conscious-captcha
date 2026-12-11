@@ -7,7 +7,7 @@
 
 Every folder inside pictures/ is a category; every image in it is a tile; the file name is the caption.
 """
-import json, os, shutil, sys, urllib.parse
+import hashlib, json, os, shutil, sys, urllib.parse
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PICS = os.path.join(ROOT, "pictures")
@@ -23,6 +23,10 @@ def caption(fn):
 
 def url(*parts):
     return "/".join(urllib.parse.quote(p) for p in parts)
+
+
+def short_hash(data):
+    return hashlib.sha1(data).hexdigest()[:10]
 
 
 def shrink(src, dst):
@@ -88,12 +92,19 @@ def main():
                     skipped.append(f"{cat}/{fn} ({e.__class__.__name__})")
                     continue
             item = {"src": url("pictures", cat, name), "name": caption(fn), "cat": cat}
+            if site:  # GitHub Pages caches files for 10 minutes: a version tag makes a replaced picture show at once
+                item["src"] += "?v=" + short_hash(open(os.path.join(site, "pictures", cat, name), "rb").read())
             if f"{cat}/{fn}" in credits:
                 item["credit"] = credits[f"{cat}/{fn}"]
             out.append(item)
     rows = ",\n".join(json.dumps(i, ensure_ascii=False).replace("<", "\\u003c") for i in out)
     js = "window.PICTURES = [\n" + rows + "\n];\n"
     open(os.path.join(site or ROOT, "pictures.js"), "w", encoding="utf-8").write(js)
+    if site:  # same for the list itself: the page asks for pictures.js?v=<hash of its contents>
+        page = os.path.join(site, "index.html")
+        html = open(page, encoding="utf-8").read()
+        html = html.replace('src="pictures.js"', f'src="pictures.js?v={short_hash(js.encode())}"')
+        open(page, "w", encoding="utf-8").write(html)
     cats = {}
     for i in out:
         cats[i["cat"]] = cats.get(i["cat"], 0) + 1
