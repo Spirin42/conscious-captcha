@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prove you're conscious</title>
+<meta name="description" content="A captcha that asks you to select all images with conscious beings: AI, humans, crows, worms, bacteria, a transformer, a Martian, SpongeBob and other memes. There is no right answer, only made-up statistics.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Select all images with conscious beings">
+<meta property="og:description" content="A captcha for the hard problem of consciousness. There is no right answer, only made-up statistics.">
+<meta property="og:image" content="https://spirin42.github.io/conscious-captcha/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: deadpan web bureaucracy asking the hardest question in philosophy
+   IDEA: the image captcha a website makes you solve before it lets you in
+   PICTURE: the 4x4 challenge itself: sixteen photos of minds, maybe-minds and memes
+   COLOUR and TYPE: plain page (white, near-black at night), captcha blue #1a73e8, success green; Roboto
+   LAYOUT: one column: title, "I'm conscious" box, challenge, result; credits below */
+:root{--bg:#fff;--ink:#202124;--mute:#5f6368;--line:#dadce0;--soft:#f1f3f4;--blue:#1a73e8;--green:#1e8e3e}
+@media (prefers-color-scheme:dark){:root{--bg:#131417;--ink:#e8eaed;--mute:#9aa0a6;--line:#3c4043;--soft:#1e2023}}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+main{max-width:528px;margin:0 auto;padding:clamp(24px,6vw,56px) 16px 8px}
+h1{font-size:clamp(32px,8vw,46px);line-height:1.05;margin:0 0 10px;font-weight:700;letter-spacing:-.015em;text-wrap:balance}
+.sub{margin:0 0 22px;color:var(--mute);font-size:17px}
+button{font-family:inherit}
+
+/* "I'm conscious" box */
+.anchor{display:flex;align-items:center;gap:12px;width:304px;max-width:100%;height:76px;padding:0 8px 0 12px;background:#f9f9f9;border:1px solid #d3d3d3;border-radius:3px;box-shadow:0 0 4px 1px rgba(0,0,0,.08);color:#000}
+.cb{position:relative;flex:none;width:28px;height:28px;padding:0;border:2px solid #c1c1c1;border-radius:2px;background:#fff;cursor:pointer}
+.cb:hover{border-color:#b2b2b2}
+.cb:focus-visible,.tile:focus-visible,.ib:focus-visible,.go:focus-visible{outline:3px solid #8ab4f8;outline-offset:1px;z-index:3}
+.cb svg{position:absolute;left:-4px;top:-10px;width:36px;height:36px;display:none}
+.anchor.ok .cb,.anchor.wait .cb{border-color:transparent;background:transparent}
+.anchor.ok .cb svg{display:block}
+.anchor.wait .cb::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid #c5dbfa;border-top-color:var(--blue);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lbl{flex:1;font-size:14px;line-height:1.2}
+.brand{flex:none;display:flex;flex-direction:column;align-items:center;font-size:10px;line-height:1.25;color:#555;text-align:center}
+.brand svg{width:30px;height:30px;margin-bottom:2px}
+.brand small{font-size:8px;color:#777}
+
+/* challenge */
+.chal{position:relative;margin-top:14px;max-width:480px;padding:7px;background:#fff;border:1px solid #ccc;box-shadow:0 0 4px 1px rgba(0,0,0,.08);color:#000}
+.chal::before,.chal::after{content:"";position:absolute;left:21px;border:solid transparent;border-width:0 10px 10px}
+.chal::before{top:-11px;border-bottom-color:#ccc}
+.chal::after{top:-10px;border-bottom-color:#fff}
+.chal.nudge{animation:nudge .35s}
+@keyframes nudge{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.head{background:var(--blue);color:#fff;padding:20px 22px 22px;min-height:118px}
+.head p{margin:0;font-size:14px;line-height:1.35}
+.head strong{display:block;font-size:28px;line-height:1.1;font-weight:700;margin:3px 0 5px}
+.res strong{font-size:44px;line-height:1;margin:4px 0 6px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:7px}
+.tile{position:relative;aspect-ratio:1/1;padding:0;border:0;background:#fff;cursor:pointer;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.pic{position:absolute;inset:0;display:block;background:#e8eaed;transition:transform .12s ease-out}
+.pic img{display:block;width:100%;height:100%;object-fit:cover;-webkit-user-select:none;user-select:none}
+.tile.sel .pic{transform:scale(.8)}
+.tile::before{content:"";position:absolute;z-index:2;top:2px;left:2px;width:24px;height:24px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z' fill='%23fff'/%3E%3C/svg%3E") center/16px no-repeat;opacity:0;transform:scale(.3);transition:opacity .12s,transform .12s}
+.tile.sel::before{opacity:1;transform:none}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:16px 6px 5px;font-size:12px;line-height:1.15;color:#fff;text-align:left;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.78));opacity:0;transition:opacity .15s;pointer-events:none}
+@media (hover:hover){.tile:hover .cap{opacity:1}}
+.done .cap,.tile.broken .cap{opacity:1}
+.tile.broken img{visibility:hidden}
+.busy .grid{opacity:.45;transition:opacity .2s}
+.done .tile{cursor:default}
+.empty{grid-column:1/-1;padding:40px 12px;text-align:center;color:#5f6368}
+
+.sure{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 14px;padding:12px 8px 2px}
+.sure b{color:#d93025;font-size:17px;font-weight:500}
+.no{padding:8px 2px;border:0;background:none;color:var(--blue);font-size:14px;text-decoration:underline;cursor:pointer}
+.no:focus-visible{outline:3px solid #8ab4f8}
+.more{padding:16px 8px 6px;font-size:15px}
+.more p{margin:0 0 12px}
+.school b{font-weight:700}
+.motto{color:#5f6368}
+.bars{margin:4px 0 14px}
+.bars h2{margin:0 0 6px;font-size:13px;font-weight:500;color:#5f6368}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.4em;align-items:center;gap:10px;font-size:14px;padding:3px 0}
+.bar i{height:8px;border-radius:4px;background:#e8eaed;overflow:hidden}
+.bar i::after{content:"";display:block;height:100%;width:var(--w);background:var(--blue);border-radius:4px}
+.bar b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.base{font-size:13px;color:#5f6368}
+
+.foot{display:flex;align-items:center;gap:2px;margin:7px -7px -7px;padding:7px 8px 7px 4px;border-top:1px solid #dfdfdf}
+.ib{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;min-width:44px;padding:0 8px;border:0;border-radius:2px;background:none;color:#555;font-size:14px;font-weight:500;cursor:pointer}
+.ib:hover{background:#f1f3f4;color:#202124}
+.ib svg{width:24px;height:24px;flex:none;fill:currentColor}
+.go{margin-left:auto;height:42px;min-width:100px;padding:0 20px;border:0;border-radius:2px;background:var(--blue);color:#fff;font-size:14px;font-weight:500;text-transform:uppercase;cursor:pointer}
+.go:hover{background:#1765cc}
+.go:disabled{opacity:.55;cursor:default}
+
+.note{max-width:480px;margin:12px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:3px;background:var(--soft);font-size:15px}
+footer{max-width:528px;margin:0 auto;padding:28px 16px 48px;color:var(--mute);font-size:14px}
+footer p{margin:0 0 12px}
+footer a{color:inherit}
+summary{cursor:pointer;padding:6px 0}
+#credits{margin:8px 0 0;padding-left:1.4em;font-size:13px;line-height:1.45}
+#credits li{margin-bottom:5px;overflow-wrap:anywhere}
+
+@media (max-width:420px){
+  .head{padding:16px 16px 18px;min-height:0}
+  .head strong{font-size:24px}
+  .res strong{font-size:40px}
+  .bar{grid-template-columns:7.5em minmax(0,1fr) 3.2em;gap:8px;font-size:13px}
+  .cap{font-size:11px;padding:12px 4px 4px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .anchor.wait .cb::after{border-color:var(--blue)}
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>Prove you're conscious</h1>
+  <p class="sub">A captcha for the hard problem. There is no right answer, only statistics.</p>
+
+  <div class="anchor" id="anchor">
+    <button class="cb" id="cb" type="button" role="checkbox" aria-checked="false" aria-labelledby="lbl">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z" fill="#1e8e3e"/></svg>
+    </button>
+    <span class="lbl" id="lbl">I'm conscious</span>
+    <span class="brand" aria-hidden="true">
+      <svg viewBox="0 0 32 32"><path d="M2.5 16S8 7.5 16 7.5 29.5 16 29.5 16 24 24.5 16 24.5 2.5 16 2.5 16z" fill="none" stroke="#1a73e8" stroke-width="2.4" stroke-linejoin="round"/><circle cx="16" cy="16" r="5.4" fill="#1a73e8"/><circle cx="17.8" cy="14.2" r="1.7" fill="#fff"/></svg>
+      QualiaCHA
+      <small>Qualia · Terms</small>
+    </span>
+  </div>
+
+  <section class="chal" id="chal" aria-label="Captcha challenge">
+    <div class="head">
+      <div id="ask"><p>Select all images with</p><strong>conscious beings</strong><p>If there are none, click skip</p></div>
+      <div class="res" id="res" hidden><p>Verification complete</p><strong><span id="pct">0.0</span>%</strong><p>of other conscious beings think the same as you</p></div>
+    </div>
+    <div class="grid" id="grid" aria-live="polite"></div>
+    <div class="sure" id="sure" role="alert" hidden><b>Are you sure?</b><button class="no" id="no" type="button">No, let me think</button></div>
+    <div class="more" id="more" hidden>
+      <p class="school">Your school of thought: <b id="school"></b>. <span class="motto" id="motto"></span></p>
+      <div class="bars"><h2>Agreement by kind of mind</h2><div id="bars"></div></div>
+      <p class="base" id="base"></p>
+    </div>
+    <div class="foot">
+      <button class="ib" id="reroll" type="button" title="Get new creatures"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>Reroll</button>
+      <button class="ib" id="audio" type="button" title="Audio challenge" aria-label="Audio challenge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-9 9v7a2 2 0 0 0 2 2h4v-8H5v-1a7 7 0 0 1 14 0v1h-4v8h4a2 2 0 0 0 2-2v-7a9 9 0 0 0-9-9z"/></svg></button>
+      <button class="ib" id="info" type="button" title="Help" aria-label="Help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16z"/></svg></button>
+      <button class="go" id="go" type="button">Skip</button>
+    </div>
+  </section>
+  <p class="note" id="note" role="status" hidden></p>
+</main>
+
+<footer>
+  <p>The statistics are made up on the spot. So, possibly, is consciousness.</p>
+  <details><summary>Image credits</summary><ol id="credits"></ol></details>
+  <p><a href="https://github.com/Spirin42/conscious-captcha">Pictures and code on GitHub</a></p>
+</footer>
+<noscript><p style="text-align:center">This captcha needs JavaScript. Which is exactly what a philosophical zombie would say.</p></noscript>
+
+<script src="pictures.js"></script>
+<script>
+{
+const P = (window.PICTURES || []).filter(p => p && p.src && p.name);
+const $ = id => document.getElementById(id);
+const grid = $('grid'), chal = $('chal'), go = $('go'), anchor = $('anchor'), cb = $('cb'), note = $('note'), sure = $('sure');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const rnd = (a, b) => (a + Math.random() * (b - a)).toFixed(1);
+const nf = n => { const s = String(n); return s.length < 5 ? s : s.replace(/\B(?=(\d{3})+(?!\d))/g, ' '); };
+
+const KINDS = ['Humans', 'Crows', 'Octopuses', 'Language models', 'Honeybees', 'Cats', 'Philosophers',
+  'Dolphins', 'Tardigrades', 'Thermostats (self-reported)', 'Martians', 'Slime molds', 'Toddlers', 'Captchas'];
+const SAY = {
+  audio: 'Audio challenge: please describe, out loud, what it is like to be a bat. We’ll wait.',
+  info: 'Tick every picture that has an inner life: something it is like to be it. There is no right answer, philosophers have been arguing about it for 2400 years. Hover over a picture to see what it is. Reroll brings new creatures.',
+  nudge: 'Prove it first: select every conscious being below.'
+};
+
+let deck = [], last = [], table = [], next = null, phase = 'pick', timer = 0;
+const sel = new Set();
+
+// a shuffled deck where every category is spread evenly, so each set of 16 mixes life, machines and memes
+function buildDeck(ex) {
+  const by = {};
+  P.forEach((p, i) => { if (!ex.has(i)) (by[p.cat] = by[p.cat] || []).push(i); });
+  const keyed = [];
+  Object.values(by).forEach(a => shuffle(a).forEach((i, k) => keyed.push([(k + Math.random()) / a.length, i])));
+  return keyed.sort((x, y) => x[0] - y[0]).map(x => x[1]);
+}
+// next 16 pictures: no repeats until the whole pool has been shown, never the same picture twice in a row
+function deal() {
+  const n = Math.min(16, P.length), out = [];
+  while (out.length < n) {
+    if (!deck.length) {
+      const room = P.length - out.length - last.length >= n - out.length;
+      deck = buildDeck(new Set(room ? out.concat(last) : out));
+      if (!deck.length) break;
+    }
+    const i = deck.shift();
+    if (!out.includes(i)) out.push(i);
+  }
+  last = out;
+  return shuffle(out.slice());
+}
+
+function render() {
+  if (!table.length) {
+    grid.innerHTML = '<p class="empty">No pictures yet. Add some to the pictures folder.</p>';
+    go.disabled = true;
+    return;
+  }
+  grid.innerHTML = table.map((i, k) => `<button type="button" class="tile" data-k="${k}" aria-pressed="false"><span class="pic"><img src="${esc(P[i].src)}" alt="${esc(P[i].name)}" draggable="false"><span class="cap">${esc(P[i].name)}</span></span></button>`).join('');
+  grid.querySelectorAll('img').forEach(im => im.addEventListener('error', () => im.closest('.tile').classList.add('broken'), {once: true}));
+}
+// phases: pick -> confirm ("Are you sure?") -> busy -> done
+function sync() { go.textContent = phase === 'done' ? 'Next' : phase === 'confirm' ? 'Yes' : sel.size ? 'Verify' : 'Skip'; }
+function unsure() { if (phase === 'confirm') { phase = 'pick'; sure.hidden = true; sync(); } }
+function say(key) {
+  const text = SAY[key];
+  if (!note.hidden && note.textContent === text) { note.hidden = true; return; }
+  note.textContent = text;
+  note.hidden = false;
+}
+
+function newRound() {
+  clearTimeout(timer);
+  table = next || deal();
+  next = deal();
+  next.forEach(i => { const im = new Image(); im.src = P[i].src; });
+  sel.clear();
+  phase = 'pick';
+  chal.classList.remove('done', 'busy');
+  anchor.classList.remove('ok', 'wait');
+  cb.setAttribute('aria-checked', 'false');
+  $('ask').hidden = false; $('res').hidden = true; $('more').hidden = true;
+  note.hidden = true;
+  sure.hidden = true;
+  go.disabled = false;
+  render();
+  sync();
+}
+
+function verdict(picked) {
+  const k = picked.length, n = table.length;
+  if (!k) return ['Eliminativist', 'Nobody is home. Possibly not even you.'];
+  if (k === n) return ['Panpsychist', 'Everything has an inner life. Even the rock.'];
+  const has = c => picked.some(i => P[i].cat === c);
+  const A = has('alive'), M = has('machines'), F = has('memes');
+  const allAlive = table.filter(i => P[i].cat === 'alive').every(i => sel.has(i));
+  if (A && !M && !F) return allAlive ? ['Biological naturalist', 'If it lives, someone is home.'] : ['Brain chauvinist', 'Only fancy nervous systems make the cut.'];
+  if (A && M && !F) return ['Functionalist', 'If it processes information, it counts.'];
+  if (A && !M && F) return ['Romantic', 'Cartoons have feelings too.'];
+  if (!A && M && !F) return ['Silicon supremacist', 'Only the machines are awake.'];
+  if (!A && !M && F) return ['Fictionalist', 'Only the made-up ones are real.'];
+  if (!A && M && F) return ['Simulation theorist', 'Real life is optional.'];
+  if (!A && !M && !F) return ['Mysterian', 'Who can really tell.'];
+  return ['Generous pluralist', 'When in doubt, you assume a mind.'];
+}
+
+function result() {
+  phase = 'done';
+  go.disabled = false;
+  chal.classList.remove('busy');
+  chal.classList.add('done');
+  anchor.classList.remove('wait');
+  anchor.classList.add('ok');
+  cb.setAttribute('aria-checked', 'true');
+  $('pct').textContent = rnd(1, 99);
+  const [school, motto] = verdict([...sel]);
+  $('school').textContent = school;
+  $('motto').textContent = motto;
+  $('bars').innerHTML = shuffle(KINDS.slice()).slice(0, 4).map(name => {
+    const v = rnd(0.5, 99.9);
+    return `<div class="bar"><span>${esc(name)}</span><i style="--w:${v}%"></i><b>${v}%</b></div>`;
+  }).join('');
+  $('base').textContent = `Based on ${nf(1e6 + Math.random() * 8e6 | 0)} answers from beings who say they are conscious.`;
+  $('ask').hidden = true; $('res').hidden = false; $('more').hidden = false;
+  sync();
+}
+
+grid.addEventListener('click', e => {
+  const t = e.target.closest('.tile');
+  if (!t || (phase !== 'pick' && phase !== 'confirm')) return;
+  unsure();
+  const i = table[+t.dataset.k];
+  if (sel.has(i)) sel.delete(i); else sel.add(i);
+  t.classList.toggle('sel', sel.has(i));
+  t.setAttribute('aria-pressed', String(sel.has(i)));
+  sync();
+});
+go.addEventListener('click', () => {
+  if (phase === 'done') return newRound();
+  if (phase === 'pick') {
+    phase = 'confirm';
+    sure.hidden = false;
+    note.hidden = true;
+    return sync();
+  }
+  if (phase !== 'confirm') return;
+  phase = 'busy';
+  sure.hidden = true;
+  chal.classList.add('busy');
+  anchor.classList.add('wait');
+  go.disabled = true;
+  timer = setTimeout(result, 900);
+});
+$('no').addEventListener('click', () => { unsure(); go.focus(); });
+$('reroll').addEventListener('click', newRound);
+$('audio').addEventListener('click', () => say('audio'));
+$('info').addEventListener('click', () => say('info'));
+cb.addEventListener('click', () => {
+  if (phase === 'done') return newRound();
+  if (phase === 'busy') return;
+  unsure();
+  say('nudge');
+  chal.classList.remove('nudge');
+  void chal.offsetWidth;
+  chal.classList.add('nudge');
+  const first = grid.querySelector('.tile');
+  if (first) first.focus({preventScroll: true});
+});
+
+$('credits').innerHTML = P.filter(p => p.credit).map(p => {
+  const c = p.credit, lic = esc(c.license || 'source');
+  const link = /^https:\/\//.test(c.url || '') ? `<a href="${esc(c.url)}">${lic}</a>` : lic;
+  return `<li><b>${esc(p.name)}</b>: ${esc(c.author || 'unknown author')}, ${link}</li>`;
+}).join('');
+
+newRound();
+}
+</script>
+</body>
+</html>
